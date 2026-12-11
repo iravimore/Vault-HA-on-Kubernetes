@@ -19,7 +19,8 @@ This is a record of what I actually configured and tested, with reusable version
 
 ## Architecture
 
-![Vault lab architecture](docs/vault-architecture.png)
+<img width="1752" height="897" alt="image" src="https://github.com/user-attachments/assets/9b747eb3-c1e9-4f3b-921d-a32abe76a1de" />
+
 
 ## Technology stack
 
