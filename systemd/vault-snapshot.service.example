@@ -1,0 +1,14 @@
+[Unit]
+Description=Create a Vault Raft snapshot and upload it to S3
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+EnvironmentFile=/etc/vault-snapshot-backup.env
+ExecStart=/opt/vault-ha-kubernetes/scripts/snapshot-to-s3.sh
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
