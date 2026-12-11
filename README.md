@@ -91,43 +91,6 @@ The lab used these values. The Kubernetes node IPs are specific to the Minikube 
 
 The configuration files use placeholders where a public address or certificate path needs to be supplied. Do not assume Minikube IPs will remain the same after rebuilding the cluster.
 
-## Reproduce the lab
-
-Start with the documentation in this order:
-
-1. [Installation](docs/01-installation.md)
-2. [Vault configuration](docs/02-vault-configuration.md)
-3. [Kubernetes authentication test](docs/03-kubernetes-auth-test.md)
-4. [Nginx and TLS](docs/04-nginx-and-tls.md)
-5. [Manual S3 backup](docs/05-manual-s3-backup.md)
-6. [Troubleshooting](docs/06-troubleshooting.md)
-
-The `helm/vault-values.yaml` file is based on the values used for the lab. Review it and replace `VAULT_PUBLIC_ADDRESS` before deploying.
-
-## What I verified
-
-- All three Vault pods reached `Running`.
-- All three Vault nodes were joined to the Integrated Raft cluster and checked with `vault operator raft list-peers`.
-- Vault was unsealed and reported an active node and standby nodes.
-- Nginx passed `nginx -t`; HTTPS health checks returned HTTP 200.
-- Kubernetes auth login from the test pod succeeded.
-- The test workload could read its permitted KV v2 secret.
-- A write outside its read-only policy was denied with HTTP 403.
-- A manual Raft snapshot was uploaded to S3.
-- S3 object metadata showed server-side encryption (`AES256`) and a version ID.
-
-## What is not finished
-
-I want to be clear about the current scope:
-
-- The three Minikube nodes run on the same EC2 host. This demonstrates Vault pod-level HA, not host or availability-zone HA.
-- The Nginx-to-Vault backend connection in this lab used HTTP inside the EC2/Minikube network. This is a learning setup, not a production TLS design.
-- GitHub JWT auth was configured in Vault, but a complete GitHub Actions login-and-read workflow was not tested.
-- Jenkins integration was not configured.
-- The manual S3 snapshot upload was tested. Scheduled backup automation was not completed.
-- The backup token renewal attempt returned HTTP 403, so the scheduled backup template is intentionally not presented as working automation.
-- Snapshot restoration and a separate DR cluster have not been tested.
-- Native Vault Disaster Recovery replication is not part of this Community Edition lab.
 
 ## Security notes
 
